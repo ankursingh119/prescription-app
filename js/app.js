@@ -487,8 +487,12 @@
       ${row("Complaint", r.complaint)}
       ${row("Previous Investigation & Medication", r.prevMedication)}
       ${row("O.E.", r.oe)}
-      ${row("Investigations Advised", r.investigations)}
-      ${row("Special Investigation", r.specialInvestigation)}
+      ${row(
+        "Investigations Advised",
+        [(r.investigations || []).join(", "), r.specialInvestigation]
+          .filter(Boolean)
+          .join("\n")
+      )}
       ${row("Investigation Report", r.investigationReport)}
       ${row("Exercises", r.exercises)}
       ${boldRow("Advice", r.conclusion)}
