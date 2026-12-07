@@ -29,6 +29,7 @@
   const oeEl = document.getElementById("oe");
   const investigationReportEl = document.getElementById("investigation-report");
   const investigationsEl = document.getElementById("investigations");
+  const specialInvestigationEl = document.getElementById("special-investigation");
   const categoriesEl = document.getElementById("categories");
   const subcategoriesEl = document.getElementById("subcategories");
   const exercisesEl = document.getElementById("exercises");
@@ -250,7 +251,7 @@
     deleteBtn.addEventListener("click", onDelete);
     insertRxBtn.addEventListener("click", insertRxIntoConclusion);
 
-    [patientNameEl, patientAgeEl, patientAddressEl, complaintEl, prevMedicationEl, oeEl, investigationReportEl, conclusionEl].forEach((el) =>
+    [patientNameEl, patientAgeEl, patientAddressEl, complaintEl, prevMedicationEl, oeEl, specialInvestigationEl, investigationReportEl, conclusionEl].forEach((el) =>
       el.addEventListener("input", scheduleAutosave)
     );
   }
@@ -343,6 +344,7 @@
     complaintEl.value = currentRecord.complaint || "";
     prevMedicationEl.value = currentRecord.prevMedication || "";
     oeEl.value = currentRecord.oe || "";
+    specialInvestigationEl.value = currentRecord.specialInvestigation || "";
     investigationReportEl.value = currentRecord.investigationReport || "";
     conclusionEl.value = currentRecord.conclusion || "";
 
@@ -377,6 +379,7 @@
     currentRecord.complaint = complaintEl.value.trim();
     currentRecord.prevMedication = prevMedicationEl.value.trim();
     currentRecord.oe = oeEl.value.trim();
+    currentRecord.specialInvestigation = specialInvestigationEl.value.trim();
     currentRecord.investigationReport = investigationReportEl.value.trim();
     currentRecord.investigations = msInvest.getValues();
     currentRecord.medicineCategories = msCat.getValues();
@@ -482,9 +485,10 @@
       </div>
       ${row("Address", r.address)}
       ${row("Complaint", r.complaint)}
-      ${row("Previous Medication", r.prevMedication)}
+      ${row("Previous Investigation & Medication", r.prevMedication)}
       ${row("O.E.", r.oe)}
       ${row("Investigations Advised", r.investigations)}
+      ${row("Special Investigation", r.specialInvestigation)}
       ${row("Investigation Report", r.investigationReport)}
       ${row("Exercises", r.exercises)}
       ${boldRow("Advice", r.conclusion)}
@@ -506,6 +510,7 @@
       oe: OE_TEMPLATE,
       investigationReport: "",
       investigations: [],
+      specialInvestigation: "",
       medicineCategories: [],
       medicineSubcategories: [],
       medicineDosages: {},
