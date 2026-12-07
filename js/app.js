@@ -491,7 +491,7 @@
         "Investigations Advised",
         [(r.investigations || []).join(", "), r.specialInvestigation]
           .filter(Boolean)
-          .join("\n")
+          .join(", ")
       )}
       ${row("Investigation Report", r.investigationReport)}
       ${row("Exercises", r.exercises)}
